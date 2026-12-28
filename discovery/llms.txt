@@ -1,0 +1,41 @@
+# SEC EDGAR Company Filings - US 10-K, 10-Q, 8-K Index for Agents
+
+> Recent SEC EDGAR filing-index records for US public companies by ticker or CIK, from the official public SEC JSON APIs (company_tickers.json and data.sec.gov submissions). One row per filing with form, filing date, report date, accession number and filing links. Insider forms (3, 4, 5, 144) are off by default. Strict schema_version 1.0.0, per-source fetched_at ISO timestamps, fail-closed HTTP 503 with $0 settled on upstream failure or 0 filings.
+
+## Pricing & Payment (x402 v2)
+- Price: $0.004 USD per paid call (4000 atomic USDC)
+- Network: eip155:8453 (Base Mainnet)
+- Asset: 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913 (USDC)
+- Facilitator: https://api.cdp.coinbase.com/platform/v2/x402
+- Headers: 402 returns PAYMENT-REQUIRED; retry with PAYMENT-SIGNATURE; 200 returns PAYMENT-RESPONSE receipt.
+- Fail-closed guarantee: upstream SEC failure or 0 filings returns HTTP 503 with $0 settled (never empty 200).
+- Invalid input returns HTTP 400 for free.
+
+## Free Discovery Endpoints
+- GET https://x402-sec-edgar-company-filings.workers.dev/health - service health
+- GET https://x402-sec-edgar-company-filings.workers.dev/ - service summary
+- GET https://x402-sec-edgar-company-filings.workers.dev/openapi.json - OpenAPI 3.1.0 specification
+- GET https://x402-sec-edgar-company-filings.workers.dev/.well-known/x402.json (and /.well-known/x402) - x402 v2 discovery document
+- GET https://x402-sec-edgar-company-filings.workers.dev/.well-known/mcp.json (and /.well-known/mcp/server-card.json) - MCP Server Card
+- GET https://x402-sec-edgar-company-filings.workers.dev/llms.txt - this guide
+
+## Paid Data Endpoints (x402 v2)
+- GET / POST https://x402-sec-edgar-company-filings.workers.dev/v1/filings - SEC EDGAR company filings
+- POST https://x402-sec-edgar-company-filings.workers.dev/mcp - JSON-RPC 2.0 MCP (initialize and tools/list are free; tools/call get_sec_filings is paid)
+
+## Query Parameters
+- tickers: comma-separated US tickers (e.g. AAPL,MSFT). Default AAPL when no ticker or CIK is given.
+- cik / ciks: SEC CIK numbers, with or without leading zeros
+- forms: comma-separated form types (default 10-K,10-Q,8-K) or ALL for every non-insider form
+- dateFrom / dateTo: filing date range, YYYY-MM-DD
+- maxItems: 1..1000 (default 20)
+- includeInsiderForms: false by default; true adds index rows for Forms 3, 4, 5, 144 (no names or transaction details)
+- At most 10 companies per call.
+
+## Response Schema
+- Top-level: schema_version (1.0.0), generated_at (ISO-8601), query, sources (per-source url, fetched_at, status, item_count), count, items, errors.
+- Item fields: product, price, currency, store, country, url, timestamp, ticker, cik, company_name, form, filing_date, report_date, accession_number, primary_document, index_url, fetched_at, schema_version, plus exchange, sic, sic_description, acceptance_datetime, primary_doc_description, items, is_xbrl, insider_form.
+
+## Data & Privacy
+- Source: official public SEC EDGAR JSON (https://www.sec.gov/files/company_tickers.json, https://data.sec.gov/submissions/).
+- Filing-index metadata and links only. No personal contact fields.

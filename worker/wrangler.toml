@@ -1,0 +1,30 @@
+# Cloudflare Worker configuration for SEC EDGAR Company Filings (x402 v2 + MCP).
+# Powered by x402-worker-guard (CDP JWT Ed25519/ES256, post-fetch settlement, Ed25519 signed receipts, 100/100 discovery).
+# NOT DEPLOYED YET — staged cleanly for review. No account_id or secrets in this file.
+# Cloudflare deploys are queued until a fresh Workers+R2 token is provisioned.
+
+name = "x402-sec-edgar-company-filings"
+main = "index.js"
+compatibility_date = "2026-11-01"
+workers_dev = true
+preview_urls = false
+
+# Base Mainnet (eip155:8453) directly — skip Sepolia per CEO directive.
+# CDP facilitator default enables x402 Bazaar indexing.
+[vars]
+X402_NETWORK = "eip155:8453"
+X402_PRICE_USD = "0.004"
+X402_FACILITATOR_URL = "https://api.cdp.coinbase.com/platform/v2/x402"
+# SEC requires a descriptive User-Agent. Override with a contact address if LOUD wants one published.
+SEC_USER_AGENT = "LOUDTZU sec-edgar-company-filings/0.1 (public EDGAR JSON; research prototype)"
+
+# REQUIRED at deploy time (fail-closed HTTP 503 if unset or invalid; never hardcode):
+#   wrangler secret put X402_PAY_TO
+#   Active target onchain wallet: 0x26abdbd6cfc29e49dae97643ea979677744a6866
+#
+# RECOMMENDED for CDP Facilitator JWT auth (Ed25519 EdDSA or P-256 ES256):
+#   wrangler secret put CDP_API_KEY_ID
+#   wrangler secret put CDP_API_KEY_SECRET
+#
+# OPTIONAL for Ed25519 signed receipts (X-X402-Receipt / X-X402-Receipt-Sig, pubkey auto-served at /.well-known/x402.json):
+#   wrangler secret put X402_RECEIPT_PRIVATE_KEY

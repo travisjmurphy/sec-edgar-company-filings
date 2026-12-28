@@ -1,0 +1,74 @@
+{
+  "title": "SEC EDGAR company filings input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "tickers": {
+      "title": "Tickers",
+      "type": "array",
+      "description": "US ticker symbols, for example AAPL or MSFT. Used when CIKs are not given.",
+      "editor": "stringList",
+      "default": [
+        "AAPL"
+      ],
+      "prefill": [
+        "AAPL"
+      ]
+    },
+    "ciks": {
+      "title": "CIKs",
+      "type": "array",
+      "description": "SEC CIK numbers, with or without leading zeros.",
+      "editor": "stringList",
+      "default": []
+    },
+    "forms": {
+      "title": "Form types",
+      "type": "array",
+      "description": "Filing types to keep. Default is common company reports: 10-K, 10-Q, 8-K, DEF 14A, 20-F, 6-K, S-1, S-3. Use ALL for every non-insider form.",
+      "editor": "stringList",
+      "default": [
+        "10-K",
+        "10-Q",
+        "8-K",
+        "DEF 14A",
+        "20-F",
+        "6-K",
+        "S-1",
+        "S-3"
+      ],
+      "prefill": [
+        "10-K",
+        "10-Q",
+        "8-K"
+      ]
+    },
+    "includeInsiderForms": {
+      "title": "Include insider form index rows",
+      "type": "boolean",
+      "description": "Off by default. When on, index rows for Forms 3, 4, 5 and 144 are included. Names and transaction details are never extracted.",
+      "default": false
+    },
+    "filedAfter": {
+      "title": "Filed on or after",
+      "type": "string",
+      "description": "Optional date, YYYY-MM-DD.",
+      "editor": "textfield"
+    },
+    "filedBefore": {
+      "title": "Filed on or before",
+      "type": "string",
+      "description": "Optional date, YYYY-MM-DD.",
+      "editor": "textfield"
+    },
+    "maxItems": {
+      "title": "Max filings",
+      "type": "integer",
+      "description": "Maximum filing rows to save. Default 20, maximum 1000.",
+      "default": 20,
+      "prefill": 8,
+      "minimum": 1,
+      "maximum": 1000
+    }
+  }
+}

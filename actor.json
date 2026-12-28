@@ -1,0 +1,18 @@
+{
+  "actorSpecification": 1,
+  "name": "sec-edgar-company-filings",
+  "title": "SEC EDGAR Company Filings \u2013 US 10-K, 10-Q, 8-K Index for Agents",
+  "description": "Look up recent SEC EDGAR filings for US public companies by ticker or CIK. One JSON row per filing with form, dates, accession number and the filing link. Insider forms are off by default. $0.002 per filing.",
+  "version": "0.1",
+  "buildTag": "beta",
+  "meta": {
+    "generatedBy": "Grok Bot"
+  },
+  "input": "./.actor/input_schema.json",
+  "storages": {
+    "dataset": "./.actor/dataset_schema.json"
+  },
+  "output": "./.actor/output_schema.json",
+  "dockerfile": "./.actor/Dockerfile",
+  "defaultMemoryMbytes": 256
+}

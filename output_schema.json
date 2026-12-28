@@ -1,0 +1,11 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "SEC EDGAR company filings output",
+  "properties": {
+    "dataset": {
+      "type": "string",
+      "title": "Filings",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}

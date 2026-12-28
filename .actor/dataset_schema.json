@@ -1,0 +1,187 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "required": [
+      "product",
+      "store",
+      "country",
+      "url",
+      "timestamp",
+      "form",
+      "accessionNumber"
+    ],
+    "properties": {
+      "product": {
+        "type": "string",
+        "description": "Company ticker or name plus form type."
+      },
+      "price": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "Always null. A filing index row has no price."
+      },
+      "currency": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Always null."
+      },
+      "store": {
+        "type": "string",
+        "description": "Always SEC EDGAR."
+      },
+      "country": {
+        "type": "string",
+        "description": "Always US."
+      },
+      "url": {
+        "type": "string",
+        "description": "Link to the primary filing document on sec.gov."
+      },
+      "timestamp": {
+        "type": "string",
+        "description": "UTC time this row was collected."
+      },
+      "companyName": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Company name as listed by the SEC."
+      },
+      "ticker": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Ticker symbol when known."
+      },
+      "cik": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "10-digit SEC CIK."
+      },
+      "exchange": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Exchange listed on the company submissions record, when present."
+      },
+      "sic": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "SEC industry code."
+      },
+      "sicDescription": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "SEC industry description."
+      },
+      "form": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Form type, for example 8-K."
+      },
+      "filingDate": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Filing date, YYYY-MM-DD."
+      },
+      "reportDate": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Period of report, when the SEC provides one."
+      },
+      "acceptanceDateTime": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "SEC acceptance timestamp."
+      },
+      "accessionNumber": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "SEC accession number."
+      },
+      "primaryDocument": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Primary document filename."
+      },
+      "primaryDocDescription": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "SEC description of the primary document."
+      },
+      "items": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "8-K item codes, when present."
+      },
+      "isXBRL": {
+        "type": [
+          "boolean",
+          "null"
+        ],
+        "description": "Whether the SEC marks the filing as XBRL."
+      },
+      "filingIndexUrl": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Link to the filing index page."
+      },
+      "insiderForm": {
+        "type": "boolean",
+        "description": "True when the form is an insider form (3, 4, 5, 144)."
+      }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Filings",
+      "transformation": {
+        "fields": [
+          "product",
+          "companyName",
+          "ticker",
+          "form",
+          "filingDate",
+          "accessionNumber",
+          "url",
+          "filingIndexUrl"
+        ]
+      },
+      "display": {
+        "component": "table"
+      }
+    }
+  }
+}

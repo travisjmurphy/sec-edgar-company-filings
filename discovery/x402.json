@@ -1,0 +1,54 @@
+{
+  "x402Version": 2,
+  "service": "sec-edgar-company-filings",
+  "title": "SEC EDGAR Company Filings - US 10-K, 10-Q, 8-K Index for Agents",
+  "version": "0.1.0",
+  "schema_version": "1.0.0",
+  "network": "eip155:8453",
+  "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+  "assetSymbol": "USDC",
+  "priceUsd": "0.004",
+  "amountAtomic": "4000",
+  "payTo": null,
+  "configured": false,
+  "facilitatorUrl": "https://api.cdp.coinbase.com/platform/v2/x402",
+  "failClosedPolicy": "HTTP 503 with $0 settled on upstream SEC failure or 0 filings (never returns empty 200)",
+  "endpoints": [
+    {
+      "method": "GET",
+      "path": "/v1/filings",
+      "url": "https://x402-sec-edgar-company-filings.workers.dev/v1/filings",
+      "description": "SEC EDGAR company filings by ticker or CIK",
+      "priceUsd": "0.004",
+      "amountAtomic": "4000",
+      "network": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/filings",
+      "url": "https://x402-sec-edgar-company-filings.workers.dev/v1/filings",
+      "description": "SEC EDGAR company filings by ticker or CIK (JSON body)",
+      "priceUsd": "0.004",
+      "amountAtomic": "4000",
+      "network": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
+    },
+    {
+      "method": "POST",
+      "path": "/mcp",
+      "url": "https://x402-sec-edgar-company-filings.workers.dev/mcp",
+      "description": "MCP JSON-RPC 2.0 tools/call get_sec_filings (initialize and tools/list are free)",
+      "priceUsd": "0.004",
+      "amountAtomic": "4000",
+      "network": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
+    }
+  ],
+  "links": {
+    "openapi": "https://x402-sec-edgar-company-filings.workers.dev/openapi.json",
+    "mcpDiscovery": "https://x402-sec-edgar-company-filings.workers.dev/.well-known/mcp.json",
+    "mcpServerCard": "https://x402-sec-edgar-company-filings.workers.dev/.well-known/mcp/server-card.json",
+    "llmsTxt": "https://x402-sec-edgar-company-filings.workers.dev/llms.txt"
+  }
+}

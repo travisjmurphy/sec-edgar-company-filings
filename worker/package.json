@@ -1,0 +1,10 @@
+{
+  "name": "sec-edgar-company-filings-worker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "SEC EDGAR Company Filings Cloudflare Worker: x402 v2 + MCP + discovery. Staged, not deployed.",
+  "scripts": {
+    "test": "node --test tests/worker.test.js"
+  }
+}

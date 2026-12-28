@@ -1,0 +1,48 @@
+{
+  "schemaVersion": "1.0",
+  "serverInfo": {
+    "name": "sec-edgar-company-filings",
+    "title": "SEC EDGAR Company Filings - US 10-K, 10-Q, 8-K Index for Agents",
+    "version": "0.1.0",
+    "description": "Recent SEC EDGAR filing-index records for US public companies by ticker or CIK, from the official public SEC JSON APIs (company_tickers.json and data.sec.gov submissions). One row per filing with form, filing date, report date, accession number and filing links. Insider forms (3, 4, 5, 144) are off by default. Strict schema_version 1.0.0, per-source fetched_at ISO timestamps, fail-closed HTTP 503 with $0 settled on upstream failure or 0 filings."
+  },
+  "protocolVersion": "2024-11-05",
+  "transport": {
+    "type": "streamable-http",
+    "endpoint": "https://x402-sec-edgar-company-filings.workers.dev/mcp"
+  },
+  "capabilities": {
+    "tools": {
+      "listChanged": false
+    }
+  },
+  "pricing": {
+    "protocol": "x402",
+    "version": 2,
+    "priceUsd": "0.004",
+    "amountAtomic": "4000",
+    "network": "eip155:8453",
+    "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+    "assetSymbol": "USDC",
+    "freeMethods": [
+      "initialize",
+      "tools/list"
+    ],
+    "paidMethods": [
+      "tools/call"
+    ],
+    "failClosed": "HTTP 503 with $0 settled on upstream SEC failure or 0 filings"
+  },
+  "tools": [
+    {
+      "name": "get_sec_filings",
+      "description": "Fetch recent SEC EDGAR filing-index rows for US public companies by ticker or CIK, filtered by form, date range and maxItems."
+    }
+  ],
+  "links": {
+    "openapi": "https://x402-sec-edgar-company-filings.workers.dev/openapi.json",
+    "x402": "https://x402-sec-edgar-company-filings.workers.dev/.well-known/x402",
+    "llmsTxt": "https://x402-sec-edgar-company-filings.workers.dev/llms.txt",
+    "health": "https://x402-sec-edgar-company-filings.workers.dev/health"
+  }
+}
